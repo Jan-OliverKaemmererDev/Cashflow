@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashflow Spiel Rechner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="dice-container" onclick="rollDice()">
+    <div id="dice">
+        <div class="side front">1</div>
+        <div class="side back">6</div>
+        <div class="side right">3</div>
+        <div class="side left">4</div>
+        <div class="side top">2</div>
+        <div class="side bottom">5</div>
+    </div>
+</div>
+
+    <div class="container">
+        <h1>Cashflow Rechner</h1>
+        
+        <div class="phase-selector">
+            <button id="btn-hamsterrad" class="active">Hamsterrad (Phase 1)</button>
+            <button id="btn-fasttrack">Überholspur (Phase 2)</button>
+        </div>
+
+        <section class="player-info">
+        <div class="grid-three">
+            <div>
+                <label for="player-job">Beruf:</label>
+                <input type="text" id="player-job" placeholder="z.B. Manager">
+            </div>
+            <div>
+                <label for="player-dream">Traum:</label>
+                <input type="text" id="player-dream" placeholder="Waldhütte kaufen">
+            </div>
+            <div>
+                <label for="player-auditor">Auditor:</label>
+                <input type="text" id="player-auditor" placeholder="Name des Nachbarn">
+            </div>
+        </div>
+    </section>
+
+        <div id="hamsterrad-ui">
+            <div class="grid">
+                <section>
+                    <h2>1. Einkommen</h2>
+                    <label>Gehalt (€):</label>
+                    <input type="number" id="salary" value="0">
+                    <label>Zinsen/Dividenden (€):</label>
+                    <input type="number" id="passive-div" value="0">
+                    <label>Immobilien/Business (€):</label>
+                    <input type="number" id="passive-biz" value="0">
+                </section>
+
+                <section>
+                    <h2>2. Ausgaben</h2>
+                    <label>Steuern (€):</label>
+                    <input type="number" id="exp-tax" value="0">
+                    <label>Hypothek/Miete (€):</label>
+                    <input type="number" id="exp-rent" value="0">
+                    <label>Kredite (Auto/Kreditkarte) (€):</label>
+                    <input type="number" id="exp-loans" value="0">
+                    <label>Kinder (Anzahl):</label>
+                    <input type="number" id="child-count" value="0">
+                    <label>Kosten pro Kind (€):</label>
+                    <input type="number" id="child-cost" value="0">
+                </section>
+            </div>
+
+            <div class="summary">
+                <div class="stat-box">
+                    <span>Passives Einkommen:</span>
+                    <span id="total-passive">0 €</span>
+                </div>
+                <div class="stat-box">
+                    <span>Gesamte Ausgaben:</span>
+                    <span id="total-expenses">0 €</span>
+                </div>
+                <div class="stat-box highlight">
+                    <span>Monatlicher Cashflow (Zahltag):</span>
+                    <span id="monthly-cashflow">0 €</span>
+                </div>
+                <div id="exit-message" class="message"></div>
+            </div>
+        </div>
+
+        <div id="fasttrack-ui" class="hidden">
+            <section>
+                <h2>Überholspur Ziel</h2>
+                <label>Start-Cashflow (aus Phase 1):</label>
+                <input type="number" id="ft-start-passive" readonly>
+                <div class="stat-box">
+                    <span>Cashflow Tag-Ziel:</span>
+                    <span id="ft-goal">0 €</span>
+                </div>
+                <label>Zusätzlicher Cashflow (Investments):</label>
+                <input type="number" id="ft-new-cashflow" value="0">
+                <div class="stat-box highlight">
+                    <span>Aktuelles Tag-Einkommen:</span>
+                    <span id="ft-current">0 €</span>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <section class="cash-ledger">
+    <h2>Bargeldkonto (Logbuch)</h2>
+    <div class="ledger-controls">
+        <input type="text" id="ledger-desc" placeholder="Beschreibung (z.B. Aktienzauf)">
+        <input type="number" id="ledger-amount" placeholder="Betrag (+/-)">
+        <button id="btn-add-transaction">Buchen</button>
+    </div>
+    <div class="stat-box highlight">
+        <span>Aktueller Kontostand:</span>
+        <span id="current-balance">0 €</span>
+    </div>
+    <table id="ledger-table">
+        <thead>
+            <tr>
+                <th>Beschreibung</th>
+                <th>Betrag</th>
+                <th>Saldo</th>
+            </tr>
+        </thead>
+        <tbody id="ledger-body">
+            </tbody>
+    </table>
+</section>
+
+<button id="reset-btn" onclick="resetGame()">Spiel zurücksetzen</button>
+    <script src="script.js"></script>
+</body>
+</html>
